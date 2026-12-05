@@ -1,6 +1,12 @@
 
 :root {
-  font-family: Arial, Helvetica, sans-serif;
+  --font-title: "Almendra", Georgia, serif;
+  --font-text: "EB Garamond", Georgia, serif;
+  --color-gold: #f0c66e;
+  --color-ink: #2f1a0b;
+  --color-red: #641c1c;
+
+  font-family: var(--font-text);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -49,4 +55,11 @@ p {
 
 a {
   text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
 }

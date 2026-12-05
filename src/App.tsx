@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import type { Task } from "./types/task";
+import type { Task, TaskFilter } from "./types/task";
 
 import "./App.css";
 
@@ -20,10 +20,50 @@ function App() {
   // Stato di visualizzazione del modulo
   const [showTaskForm, setShowTaskForm] = useState(false);
 
-  // Aggiunta di una nuova attività
-  function handleAddTask(newTask: Task) {
-    setTasks((currentTasks) => [...currentTasks, newTask]);
+  // Attività in fase di modifica
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
+
+  // Filtro selezionato
+  const [filter, setFilter] = useState<TaskFilter>("all");
+
+  const completedCount = tasks.filter((task) => task.completed).length;
+
+  // Chiusura del modulo
+  function closeForm() {
     setShowTaskForm(false);
+    setEditingTask(null);
+  }
+
+  // Salvataggio: modifica l'attività esistente oppure ne aggiunge una
+  function handleSaveTask(savedTask: Task) {
+    setTasks((currentTasks) =>
+      currentTasks.some((task) => task.id === savedTask.id)
+        ? currentTasks.map((task) =>
+            task.id === savedTask.id ? savedTask : task
+          )
+        : [...currentTasks, savedTask]
+    );
+    closeForm();
+  }
+
+  // Completata / da fare
+  function handleToggleTask(id: string) {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
+  }
+
+  // Eliminazione
+  function handleDeleteTask(id: string) {
+    setTasks((currentTasks) => currentTasks.filter((task) => task.id !== id));
+  }
+
+  // Apertura del modulo in modifica
+  function handleEditTask(task: Task) {
+    setEditingTask(task);
+    setShowTaskForm(true);
   }
 
   return (
@@ -31,18 +71,24 @@ function App() {
       <div className="dashboard-content">
         <WelcomeHeader />
 
-        <StatsCards />
+        <StatsCards total={tasks.length} completed={completedCount} />
 
         <div className="dashboard-grid">
           <div>
             {showTaskForm ? (
               <TaskForm
-                onAddTask={handleAddTask}
-                onCancel={() => setShowTaskForm(false)}
+                initialTask={editingTask ?? undefined}
+                onSaveTask={handleSaveTask}
+                onCancel={closeForm}
               />
             ) : (
               <TaskList
                 tasks={tasks}
+                filter={filter}
+                onChangeFilter={setFilter}
+                onToggle={handleToggleTask}
+                onEdit={handleEditTask}
+                onDelete={handleDeleteTask}
                 onShowForm={() => setShowTaskForm(true)}
               />
             )}

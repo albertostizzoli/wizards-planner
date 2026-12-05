@@ -1,0 +1,32 @@
+import type { TaskFilter } from "../../types/task";
+
+interface TaskFiltersProps {
+  filter: TaskFilter;
+  onChangeFilter: (filter: TaskFilter) => void;
+}
+
+const filters: { value: TaskFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "active", label: "To do" },
+  { value: "completed", label: "Completed" },
+];
+
+function TaskFilters({ filter, onChangeFilter }: TaskFiltersProps) {
+  return (
+    <div className="task-filters">
+      {filters.map(({ value, label }) => (
+        <button
+          key={value}
+          type="button"
+          className={`task-filter ${filter === value ? "active" : ""}`}
+          aria-pressed={filter === value}
+          onClick={() => onChangeFilter(value)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export default TaskFilters;

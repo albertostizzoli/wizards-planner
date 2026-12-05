@@ -35,3 +35,6 @@ export interface Task {
    createdAt: string;
    dueDate?: string;
 }
+
+// Filtro della lista task
+export type TaskFilter = "all" | "active" | "completed"

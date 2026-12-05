@@ -4,37 +4,43 @@ import type { FormEvent } from "react";
 import type { Task, TaskCategory, Priority } from "../../types/task";
 
 interface TaskFormProps {
-  onAddTask: (task: Task) => void;
+  initialTask?: Task; // presente solo in modifica
+  onSaveTask: (task: Task) => void;
   onCancel: () => void;
 }
 
-function TaskForm({ onAddTask, onCancel }: TaskFormProps) {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [category, setCategory] = useState<TaskCategory>("Other");
-  const [priority, setPriority] = useState<Priority>("medium");
-  const [dueDate, setDueDate] = useState("");
+function TaskForm({ initialTask, onSaveTask, onCancel }: TaskFormProps) {
+  const [title, setTitle] = useState(initialTask?.title ?? "");
+  const [description, setDescription] = useState(
+    initialTask?.description ?? ""
+  );
+  const [category, setCategory] = useState<TaskCategory>(
+    initialTask?.category ?? "Other"
+  );
+  const [priority, setPriority] = useState<Priority>(
+    initialTask?.priority ?? "medium"
+  );
+  const [dueDate, setDueDate] = useState(initialTask?.dueDate ?? "");
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const newTask: Task = {
-      id: crypto.randomUUID(),
+    // In modifica mantiene id, stato e data di creazione
+    onSaveTask({
+      id: initialTask?.id ?? crypto.randomUUID(),
+      completed: initialTask?.completed ?? false,
+      createdAt: initialTask?.createdAt ?? new Date().toISOString(),
       title,
       description,
       category,
       priority,
-      completed: false,
-      createdAt: new Date().toISOString(),
       ...(dueDate ? { dueDate } : {}),
-    };
-
-    onAddTask(newTask);
+    });
   }
 
   return (
-    <form className="task-form" onSubmit={handleSubmit}>
-      <h2>New Magical Mission</h2>
+    <form className="task-form parchment" onSubmit={handleSubmit}>
+      <h2>{initialTask ? "Edit Magical Mission" : "New Magical Mission"}</h2>
 
       <label>Task title</label>
       <input
@@ -103,7 +109,7 @@ function TaskForm({ onAddTask, onCancel }: TaskFormProps) {
         </button>
 
         <button type="submit">
-          Create Mission
+          {initialTask ? "Save Changes" : "Create Mission"}
         </button>
       </div>
     </form>

@@ -11,8 +11,9 @@ function Sidebar() {
     <aside className="sidebar">
 
       <div className="sidebar-brand">
+        <img src="/images/cutout/gryffindor.webp" alt="" />
         <h1>Wizard's Planner</h1>
-        <p>Your magical journey</p>
+        <div className="brand-wand">✦</div>
       </div>
 
       <nav className="sidebar-nav">
@@ -43,6 +44,12 @@ function Sidebar() {
         </a>
 
       </nav>
+
+      <img
+        className="sidebar-potion"
+        src="/images/cutout/potion-books.webp"
+        alt=""
+      />
 
     </aside>
   );

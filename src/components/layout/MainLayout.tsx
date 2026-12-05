@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import Sidebar from "./Sidebar";
+import Decorations from "./Decorations";
 
 interface MainLayoutProps {
   children: ReactNode;
@@ -8,6 +9,8 @@ interface MainLayoutProps {
 function MainLayout({ children }: MainLayoutProps) {
   return (
     <div className="app-layout">
+
+      <Decorations />
 
       <Sidebar />
 
