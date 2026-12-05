@@ -26,6 +26,9 @@ function App() {
   // Filtro selezionato
   const [filter, setFilter] = useState<TaskFilter>("all");
 
+  // Pagina della lista (qui, così resta anche dopo aver chiuso il modulo)
+  const [page, setPage] = useState(1);
+
   const completedCount = tasks.filter((task) => task.completed).length;
 
   // Chiusura del modulo
@@ -36,6 +39,9 @@ function App() {
 
   // Salvataggio: modifica l'attività esistente oppure ne aggiunge una
   function handleSaveTask(savedTask: Task) {
+    // Una nuova attività finisce in fondo: si va all'ultima pagina
+    if (!editingTask) setPage(Number.MAX_SAFE_INTEGER);
+
     setTasks((currentTasks) =>
       currentTasks.some((task) => task.id === savedTask.id)
         ? currentTasks.map((task) =>
@@ -44,6 +50,12 @@ function App() {
         : [...currentTasks, savedTask]
     );
     closeForm();
+  }
+
+  // Cambiando filtro si riparte dalla prima pagina
+  function handleChangeFilter(newFilter: TaskFilter) {
+    setFilter(newFilter);
+    setPage(1);
   }
 
   // Completata / da fare
@@ -94,7 +106,9 @@ function App() {
               <TaskList
                 tasks={tasks}
                 filter={filter}
-                onChangeFilter={setFilter}
+                onChangeFilter={handleChangeFilter}
+                page={page}
+                onChangePage={setPage}
                 onToggle={handleToggleTask}
                 onEdit={handleEditTask}
                 onDelete={handleDeleteTask}

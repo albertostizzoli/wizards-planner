@@ -388,15 +388,17 @@
   color: #f0d09e;
 }
 
-/* solo la lista scorre, dentro la pergamena, se le missioni sono tante */
+/* al massimo 4 missioni per pagina; lo scroll resta solo come riserva */
 .tasks-list {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: rgba(110, 66, 30, 0.5) transparent;
-  display: flex;
-  flex-direction: column;
+  /* 4 righe uguali che si dividono tutto lo spazio, anche se le missioni sono meno */
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(4, minmax(min-content, 1fr));
   gap: 8px;
   padding-right: 4px;
 }
@@ -446,15 +448,22 @@
 
 .task-info {
   min-width: 0;
-  overflow-wrap: anywhere;
+}
+
+/* titolo e descrizione su una riga, così 4 missioni ci stanno sempre */
+.task-info h3,
+.task-info p {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 
 .task-info h3 {
-  font: 700 18px/1.2 var(--font-title);
+  font: 700 clamp(18px, 2.3vh, 23px)/1.2 var(--font-title);
 }
 
 .task-info p {
-  font-size: 15px;
+  font-size: clamp(15px, 1.9vh, 19px);
   line-height: 1.2;
   font-style: italic;
   color: #583a1c;
@@ -495,6 +504,35 @@
 .task-actions button:hover {
   background: var(--color-red);
   color: #f0d09e;
+}
+
+.task-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 0.8vh;
+  font-size: 15px;
+}
+
+.task-pagination button {
+  display: flex;
+  padding: 3px;
+  color: #70451f;
+  background: transparent;
+  border: 1px solid #9b6736;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.task-pagination button:hover:not(:disabled) {
+  background: var(--color-red);
+  color: #f0d09e;
+}
+
+.task-pagination button:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .tasks-empty {
@@ -653,14 +691,77 @@
 /* SCHERMI BASSI */
 
 @media (max-height: 760px) {
-  .task-info p,
-  .house-quote,
-  .sidebar-potion {
+  .house-quote {
     display: none;
   }
 
   .parchment {
     border-image-width: 16px 28px 20px;
+  }
+
+  /* righe più compatte per farne stare 4, con la descrizione */
+  .tasks-list {
+    gap: 4px;
+  }
+
+  .task-item {
+    padding-block: 2px;
+  }
+
+  .task-info h3 {
+    font-size: 15px;
+    line-height: 1.15;
+  }
+
+  .task-info p {
+    font-size: 13px;
+    line-height: 1.15;
+  }
+
+  .tasks-placeholder {
+    padding-block: 2.8vh 3vh;
+  }
+
+  .tasks-header h2 {
+    font-size: 3.6vh;
+  }
+
+  .add-task-button {
+    padding-block: 3px;
+  }
+
+  .task-filter {
+    padding-block: 1px;
+  }
+
+  .task-pagination {
+    margin-top: 2px;
+  }
+
+  .task-pagination button {
+    padding: 1px;
+  }
+
+  .task-checkbox {
+    width: 26px;
+    height: 26px;
+  }
+
+  .task-actions button {
+    padding: 3px;
+  }
+
+  .tasks-header,
+  .task-filters {
+    margin-bottom: 0.6vh;
+  }
+}
+
+/* qui le prime due candele finirebbero dietro lo striscione */
+@media (max-width: 1500px) {
+  .candle-1,
+  .candle-2 {
+    display: none;
   }
 }
 
@@ -791,6 +892,17 @@
   .tasks-header h2::before,
   .tasks-header h2::after {
     content: none;
+  }
+
+  .tasks-list {
+    grid-template-rows: none;
+  }
+
+  /* qui la pagina scorre, quindi i testi lunghi vanno a capo */
+  .task-info h3,
+  .task-info p {
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .task-item {

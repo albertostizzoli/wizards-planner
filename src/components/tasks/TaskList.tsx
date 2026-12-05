@@ -3,10 +3,16 @@ import { Plus } from "lucide-react";
 import type { Task, TaskFilter } from "../../types/task";
 import TaskFilters from "./TaskFilters";
 import TaskItem from "./TaskItem";
+import TaskPagination from "./TaskPagination";
+
+// Numero massimo di missioni per pagina
+const PAGE_SIZE = 4;
 
 interface TaskListProps {
   tasks: Task[];
   filter: TaskFilter;
+  page: number;
+  onChangePage: (page: number) => void;
   onChangeFilter: (filter: TaskFilter) => void;
   onShowForm: () => void;
   onToggle: (id: string) => void;
@@ -17,6 +23,8 @@ interface TaskListProps {
 function TaskList({
   tasks,
   filter,
+  page,
+  onChangePage,
   onChangeFilter,
   onShowForm,
   onToggle,
@@ -29,6 +37,14 @@ function TaskList({
     if (filter === "completed") return task.completed;
     return true;
   });
+
+  // La pagina resta valida anche se le missioni diminuiscono
+  const totalPages = Math.max(1, Math.ceil(visibleTasks.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageTasks = visibleTasks.slice(
+    (currentPage - 1) * PAGE_SIZE,
+    currentPage * PAGE_SIZE
+  );
 
   return (
     <section className="tasks-placeholder parchment">
@@ -52,7 +68,7 @@ function TaskList({
         </div>
       ) : (
         <div className="tasks-list">
-          {visibleTasks.map((task) => (
+          {pageTasks.map((task) => (
             <TaskItem
               key={task.id}
               task={task}
@@ -62,6 +78,14 @@ function TaskList({
             />
           ))}
         </div>
+      )}
+
+      {totalPages > 1 && (
+        <TaskPagination
+          page={currentPage}
+          totalPages={totalPages}
+          onChangePage={onChangePage}
+        />
       )}
     </section>
   );
