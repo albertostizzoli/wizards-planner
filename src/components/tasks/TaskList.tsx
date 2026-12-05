@@ -33,11 +33,11 @@ function TaskList({
   return (
     <section className="tasks-placeholder parchment">
       <div className="tasks-header">
-        <h2>Your Magical Tasks</h2>
+        <h2>Le tue missioni</h2>
 
         <button className="add-task-button" onClick={onShowForm}>
           <Plus size={22} />
-          Add Task
+          Aggiungi
         </button>
       </div>
 
@@ -48,7 +48,7 @@ function TaskList({
           <span className="wand">
             <img src="/images/magic/wand.webp" alt="" />
           </span>
-          <p>Your missions will appear here...</p>
+          <p>Le tue missioni appariranno qui...</p>
         </div>
       ) : (
         <div className="tasks-list">

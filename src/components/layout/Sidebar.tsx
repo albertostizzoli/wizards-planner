@@ -12,7 +12,7 @@ function Sidebar() {
 
       <div className="sidebar-brand">
         <img src="/images/magic/hogwarts-banner.webp" alt="" />
-        <h1>Wizard's Planner</h1>
+        <h1>The Marauder's List</h1>
         <div className="brand-wand">✦</div>
       </div>
 
@@ -25,22 +25,22 @@ function Sidebar() {
 
         <a href="#" className="nav-item">
           <ListChecks />
-          <span>My Tasks</span>
+          <span>Le mie missioni</span>
         </a>
 
         <a href="#" className="nav-item">
           <Shield />
-          <span>My House</span>
+          <span>La mia Casa</span>
         </a>
 
         <a href="#" className="nav-item">
           <ChartNoAxesColumn />
-          <span>Statistics</span>
+          <span>Statistiche</span>
         </a>
 
         <a href="#" className="nav-item">
           <Settings />
-          <span>Settings</span>
+          <span>Impostazioni</span>
         </a>
 
       </nav>

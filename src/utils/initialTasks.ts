@@ -3,8 +3,8 @@ import type { Task } from "../types/task";
 export const initialTasks: Task[] = [
   {
     id: "1",
-    title: "Study Potions",
-    description: "Read chapter 5 - Professor Snape",
+    title: "Studiare Pozioni",
+    description: "Leggere il capitolo 5 - Professor Piton",
     category: "Potions",
     priority: "high",
     completed: false,
@@ -12,8 +12,8 @@ export const initialTasks: Task[] = [
   },
   {
     id: "2",
-    title: "Practice Spells",
-    description: "Practice Lumos and Wingardium Leviosa",
+    title: "Esercitarsi con gli incantesimi",
+    description: "Provare Lumos e Wingardium Leviosa",
     category: "Charms",
     priority: "low",
     completed: true,
@@ -21,8 +21,8 @@ export const initialTasks: Task[] = [
   },
   {
     id: "3",
-    title: "Visit the Library",
-    description: "Find a book about magical creatures",
+    title: "Andare in biblioteca",
+    description: "Cercare un libro sulle creature magiche",
     category: "Other",
     priority: "medium",
     completed: false,
@@ -30,8 +30,8 @@ export const initialTasks: Task[] = [
   },
   {
     id: "4",
-    title: "Prepare for Potions Exam",
-    description: "Study Chapter 7",
+    title: "Preparare l'esame di Pozioni",
+    description: "Studiare il capitolo 7",
     category: "Potions",
     priority: "medium",
     completed: false,
@@ -39,8 +39,8 @@ export const initialTasks: Task[] = [
   },
   {
     id: "5",
-    title: "Train on the Quidditch Pitch",
-    description: "Improve your flying skills",
+    title: "Allenarsi al campo da Quidditch",
+    description: "Migliorare le abilità di volo",
     category: "Quidditch",
     priority: "low",
     completed: false,

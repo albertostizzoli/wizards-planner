@@ -69,12 +69,21 @@ function App() {
   return (
     <MainLayout>
       <div className="dashboard-content">
-        <WelcomeHeader />
+        <div className="dashboard-top">
+          <div className="dashboard-intro">
+            <WelcomeHeader />
 
-        <StatsCards total={tasks.length} completed={completedCount} />
+            <StatsCards total={tasks.length} completed={completedCount} />
+          </div>
+
+          {/* Spazio riservato al castello, così nulla lo copre */}
+          <div className="castle-view" aria-hidden="true">
+            <img src="/images/magic/castle.webp" alt="" />
+          </div>
+        </div>
 
         <div className="dashboard-grid">
-          <div>
+          <div className="dashboard-panel">
             {showTaskForm ? (
               <TaskForm
                 initialTask={editingTask ?? undefined}

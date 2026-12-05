@@ -6,9 +6,9 @@ interface TaskFiltersProps {
 }
 
 const filters: { value: TaskFilter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "active", label: "To do" },
-  { value: "completed", label: "Completed" },
+  { value: "all", label: "Tutte" },
+  { value: "active", label: "Da fare" },
+  { value: "completed", label: "Completate" },
 ];
 
 function TaskFilters({ filter, onChangeFilter }: TaskFiltersProps) {

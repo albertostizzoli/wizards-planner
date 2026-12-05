@@ -2,6 +2,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { Task, TaskCategory, Priority } from "../../types/task";
+import { categoryLabels, priorityLabels } from "../../utils/labels";
 
 interface TaskFormProps {
   initialTask?: Task; // presente solo in modifica
@@ -40,76 +41,74 @@ function TaskForm({ initialTask, onSaveTask, onCancel }: TaskFormProps) {
 
   return (
     <form className="task-form parchment" onSubmit={handleSubmit}>
-      <h2>{initialTask ? "Edit Magical Mission" : "New Magical Mission"}</h2>
+      <h2>{initialTask ? "Modifica missione" : "Nuova missione"}</h2>
 
-      <label>Task title</label>
-      <input
-        type="text"
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
-        placeholder="e.g. Study Potions"
-        required
-      />
+      <label className="field wide">
+        Titolo
+        <input
+          type="text"
+          value={title}
+          onChange={(event) => setTitle(event.target.value)}
+          placeholder="es. Studiare Pozioni"
+          required
+        />
+      </label>
 
-      <label>Description</label>
-      <textarea
-        value={description}
-        onChange={(event) => setDescription(event.target.value)}
-        placeholder="Describe your magical mission..."
-      />
+      <label className="field wide">
+        Descrizione
+        <textarea
+          value={description}
+          onChange={(event) => setDescription(event.target.value)}
+          placeholder="Descrivi la tua missione magica..."
+        />
+      </label>
 
-      <label>Category</label>
-      <select
-        value={category}
-        onChange={(event) =>
-          setCategory(event.target.value as TaskCategory)
-        }
-      >
-        <option value="Potions">Potions</option>
-        <option value="Charms">Charms</option>
-        <option value="Herbology">Herbology</option>
-        <option value="Transfiguration">Transfiguration</option>
-        <option value="Defense Against the Dark Arts">
-          Defense Against the Dark Arts
-        </option>
-        <option value="Care of Magical Creatures">
-          Care of Magical Creatures
-        </option>
-        <option value="Divination">Divination</option>
-        <option value="Ancient Runes">Ancient Runes</option>
-        <option value="Arithmancy">Arithmancy</option>
-        <option value="Muggle Studies">Muggle Studies</option>
-        <option value="Astronomy">Astronomy</option>
-        <option value="Quidditch">Quidditch</option>
-        <option value="Other">Other</option>
-      </select>
+      <label className="field">
+        Categoria
+        <select
+          value={category}
+          onChange={(event) =>
+            setCategory(event.target.value as TaskCategory)
+          }
+        >
+          {Object.entries(categoryLabels).map(([value, label]) => (
+            <option key={value} value={value}>
+              {label}
+            </option>
+          ))}
+        </select>
+      </label>
 
-      <label>Priority</label>
-      <select
-        value={priority}
-        onChange={(event) =>
-          setPriority(event.target.value as Priority)
-        }
-      >
-        <option value="low">Low</option>
-        <option value="medium">Medium</option>
-        <option value="high">High</option>
-      </select>
+      <label className="field">
+        Priorità
+        <select
+          value={priority}
+          onChange={(event) =>
+            setPriority(event.target.value as Priority)
+          }
+        >
+          <option value="low">{priorityLabels.low}</option>
+          <option value="medium">{priorityLabels.medium}</option>
+          <option value="high">{priorityLabels.high}</option>
+        </select>
+      </label>
 
-      <label>Due date</label>
-      <input
-        type="date"
-        value={dueDate}
-        onChange={(event) => setDueDate(event.target.value)}
-      />
+      <label className="field">
+        Scadenza
+        <input
+          type="date"
+          value={dueDate}
+          onChange={(event) => setDueDate(event.target.value)}
+        />
+      </label>
 
       <div className="task-form-actions">
         <button type="button" onClick={onCancel}>
-          Cancel
+          Annulla
         </button>
 
         <button type="submit">
-          {initialTask ? "Save Changes" : "Create Mission"}
+          {initialTask ? "Salva modifiche" : "Crea missione"}
         </button>
       </div>
     </form>

@@ -17,7 +17,7 @@ function StatsCards({ total, completed }: StatsCardsProps) {
         <ClipboardList size={32} />
         <div>
           <span className="stat-number">{total}</span>
-          <p>Total Tasks</p>
+          <p>Totali</p>
         </div>
       </div>
 
@@ -25,7 +25,7 @@ function StatsCards({ total, completed }: StatsCardsProps) {
         <CheckCircle2 className="icon-completed" size={40} />
         <div>
           <span className="stat-number">{completed}</span>
-          <p>Completed</p>
+          <p>Completate</p>
         </div>
       </div>
 
@@ -33,7 +33,7 @@ function StatsCards({ total, completed }: StatsCardsProps) {
         <Hourglass size={32} />
         <div>
           <span className="stat-number">{total - completed}</span>
-          <p>Remaining</p>
+          <p>Da fare</p>
         </div>
       </div>
 

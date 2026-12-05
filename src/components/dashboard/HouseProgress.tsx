@@ -7,7 +7,7 @@ function HouseProgress() {
     <>
       <section className="house-progress parchment">
 
-        <h2>House Progress</h2>
+        <h2>Punti Casa</h2>
 
         <div className="house-divider">✦</div>
 
@@ -23,18 +23,18 @@ function HouseProgress() {
               strokeDasharray={`${points} ${goal}`}
             />
           </svg>
-          <img src="/images/magic/gryffindor.webp" alt="Gryffindor crest" />
+          <img src="/images/magic/gryffindor.webp" alt="Stemma di Grifondoro" />
         </div>
 
         <h3>{points} / {goal}</h3>
 
-        <p>House Points</p>
+        <p>Grifondoro</p>
 
       </section>
 
       <blockquote className="house-quote parchment">
-        <p>“It does not do to dwell on dreams and forget to live.”</p>
-        <footer>— Albus Dumbledore</footer>
+        <p>“Non serve rifugiarsi nei sogni e dimenticarsi di vivere.”</p>
+        <footer>— Albus Silente</footer>
       </blockquote>
     </>
   );

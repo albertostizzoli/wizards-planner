@@ -2,10 +2,10 @@ function WelcomeHeader() {
   return (
     <header className="welcome-header">
 
-      <h1>Welcome back, Wizard!</h1>
+      <h1>Bentornato, Mago!</h1>
 
       <p>
-        May your tasks be as easy as a Lumos spell...
+        Missioni facili come un Lumos...
       </p>
 
     </header>
