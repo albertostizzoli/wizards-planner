@@ -1,5 +1,5 @@
-import { BookOpen, CalendarDays, Check, Pencil, Tag, Trash2 } from "lucide-react";
-import { format, isThisYear, parseISO } from "date-fns";
+import { BookOpen, CalendarDays, Check, Pencil, Tag, Trash2, TriangleAlert } from "lucide-react";
+import { format, isBefore, isThisYear, parseISO, startOfToday } from "date-fns";
 import { it } from "date-fns/locale";
 
 import type { Task } from "../../types/task";
@@ -26,6 +26,12 @@ function TaskItem({ task, onToggle, onEdit, onDelete }: TaskItemProps) {
     }
   }
 
+  // Scaduta: data precedente a oggi e missione ancora da fare
+  const isOverdue =
+    !task.completed &&
+    !!task.dueDate &&
+    isBefore(parseISO(task.dueDate), startOfToday());
+
   return (
     <article className={`task-item ${task.completed ? "completed" : ""}`}>
       <button
@@ -49,8 +55,16 @@ function TaskItem({ task, onToggle, onEdit, onDelete }: TaskItemProps) {
           </span>
 
           {task.dueDate && (
-            <span className="task-tag" title="Scadenza">
-              <CalendarDays aria-hidden="true" />
+            <span
+              className={`task-tag ${isOverdue ? "overdue" : ""}`}
+              title={isOverdue ? "Scadenza superata" : "Scadenza"}
+            >
+              {/* oltre al colore cambia anche l'icona */}
+              {isOverdue ? (
+                <TriangleAlert aria-label="Scadenza superata" />
+              ) : (
+                <CalendarDays aria-hidden="true" />
+              )}
               <time dateTime={task.dueDate}>{formatDueDate(task.dueDate)}</time>
             </span>
           )}

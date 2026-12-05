@@ -285,6 +285,11 @@ button.nav-item {
   text-align: center;
 }
 
+/* le icone non devono schiacciarsi quando la scheda è stretta */
+.stat-card svg {
+  flex-shrink: 0;
+}
+
 .stat-number {
   display: block;
   font: 600 min(38px, 4.4vh)/1 var(--font-text);
@@ -498,6 +503,10 @@ button.nav-item {
 .task-tag svg {
   width: 1em;
   height: 1em;
+}
+
+.task-tag.overdue {
+  color: #a11616;
 }
 
 .task-description {
@@ -917,6 +926,24 @@ button.nav-item {
 
   .dashboard-grid {
     grid-template-columns: minmax(0, 1fr) 200px;
+  }
+
+  .stats-container {
+    gap: 8px;
+  }
+
+  .stat-card {
+    gap: 6px;
+    padding-inline: 4px;
+  }
+
+  .stat-card svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stat-card p {
+    font-size: 13px;
   }
 
   .tasks-placeholder,

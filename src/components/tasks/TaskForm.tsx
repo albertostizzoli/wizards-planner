@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import type { Task, TaskCategory, Priority } from "../../types/task";
 import { categoryLabels, priorityLabels } from "../../utils/labels";
+import { pointsByPriority } from "../../utils/points";
 
 type TaskFormProps = {
   initialTask?: Task; // presente solo in modifica
@@ -87,9 +88,11 @@ function TaskForm({ initialTask, onSaveTask, onCancel }: TaskFormProps) {
             setPriority(event.target.value as Priority)
           }
         >
-          <option value="low">{priorityLabels.low}</option>
-          <option value="medium">{priorityLabels.medium}</option>
-          <option value="high">{priorityLabels.high}</option>
+          {(["low", "medium", "high"] as const).map((value) => (
+            <option key={value} value={value}>
+              {priorityLabels[value]} (+{pointsByPriority[value]} punti)
+            </option>
+          ))}
         </select>
       </label>
 

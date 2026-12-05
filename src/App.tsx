@@ -14,6 +14,7 @@ import HouseSelector from "./components/house/HouseSelector";
 
 import { initialTasks } from "./utils/initialTasks";
 import { loadHouse, saveHouse } from "./utils/houses";
+import { getHousePoints } from "./utils/points";
 
 function App() {
   // Stato delle attività
@@ -135,6 +136,7 @@ function App() {
             {house && (
               <HouseProgress
                 house={house}
+                points={getHousePoints(tasks)}
                 onChangeHouse={() => setShowHouseSelector(true)}
               />
             )}

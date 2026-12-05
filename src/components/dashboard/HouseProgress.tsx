@@ -1,17 +1,18 @@
 import type { House } from "../../types/task";
 import { houses } from "../../utils/houses";
-
-// Valori fissi: i punti veri arriveranno con il Livello 2
-const points = 420;
-const goal = 600;
+import { HOUSE_GOAL } from "../../utils/points";
 
 type HouseProgressProps = {
   house: House;
+  points: number;
   onChangeHouse: () => void;
 };
 
-function HouseProgress({ house, onChangeHouse }: HouseProgressProps) {
+function HouseProgress({ house, points, onChangeHouse }: HouseProgressProps) {
   const { name, crest } = houses[house];
+
+  // L'anello si ferma quando è pieno, i punti continuano a salire
+  const ringValue = Math.min(points, HOUSE_GOAL);
 
   return (
     <>
@@ -29,14 +30,14 @@ function HouseProgress({ house, onChangeHouse }: HouseProgressProps) {
               cx="60"
               cy="60"
               r="55"
-              pathLength={goal}
-              strokeDasharray={`${points} ${goal}`}
+              pathLength={HOUSE_GOAL}
+              strokeDasharray={`${ringValue} ${HOUSE_GOAL}`}
             />
           </svg>
           <img src={crest} alt={`Stemma di ${name}`} />
         </div>
 
-        <h3>{points} / {goal}</h3>
+        <h3 aria-live="polite">{points} / {HOUSE_GOAL}</h3>
 
         <button type="button" className="house-change" onClick={onChangeHouse}>
           {name} · Cambia

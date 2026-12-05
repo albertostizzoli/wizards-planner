@@ -31,7 +31,7 @@ export const initialTasks: Task[] = [
     title: "Andare in biblioteca",
     description: "Cercare un libro sulle creature magiche",
     category: "Other",
-    dueDate: inDays(5),
+    dueDate: inDays(-2),
     priority: "medium",
     completed: false,
     createdAt: new Date().toISOString(),
