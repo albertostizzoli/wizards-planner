@@ -1,10 +1,10 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
-interface TaskPaginationProps {
+type TaskPaginationProps = {
   page: number;
   totalPages: number;
   onChangePage: (page: number) => void;
-}
+};
 
 function TaskPagination({ page, totalPages, onChangePage }: TaskPaginationProps) {
   return (

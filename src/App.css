@@ -479,6 +479,33 @@ button.nav-item {
   color: #583a1c;
 }
 
+/* categoria, scadenza e descrizione sulla stessa riga */
+.task-info p {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.task-tag {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.task-tag svg {
+  width: 1em;
+  height: 1em;
+}
+
+.task-description {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .task-item.completed .task-info {
   text-decoration: line-through;
 }
@@ -968,7 +995,7 @@ button.nav-item {
   }
 
   .welcome-header h1 {
-    font-size: 4.2vw;
+    font-size: 3.8vw;
   }
 
   .stats-container {
@@ -1015,6 +1042,11 @@ button.nav-item {
 
   .tasks-list {
     grid-template-rows: none;
+  }
+
+  .task-info p {
+    flex-wrap: wrap;
+    column-gap: 10px;
   }
 
   /* qui la pagina scorre, quindi i testi lunghi vanno a capo */

@@ -1,11 +1,11 @@
 import type { House } from "../types/task";
 
-interface HouseInfo {
+type HouseInfo = {
   name: string;
   traits: string;
   crest: string;
   commonRoom: string;
-}
+};
 
 // Dati delle quattro Case di Hogwarts
 export const houses: Record<House, HouseInfo> = {

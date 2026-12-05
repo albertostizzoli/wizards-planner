@@ -6,9 +6,9 @@ import {
   Settings,
 } from "lucide-react";
 
-interface SidebarProps {
+type SidebarProps = {
   onShowHouses: () => void;
-}
+};
 
 function Sidebar({ onShowHouses }: SidebarProps) {
   return (

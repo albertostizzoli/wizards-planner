@@ -2,10 +2,10 @@ import type { ReactNode } from "react";
 import Sidebar from "./Sidebar";
 import Decorations from "./Decorations";
 
-interface MainLayoutProps {
+type MainLayoutProps = {
   children: ReactNode;
   onShowHouses: () => void;
-}
+};
 
 function MainLayout({ children, onShowHouses }: MainLayoutProps) {
   return (

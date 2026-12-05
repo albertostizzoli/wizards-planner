@@ -1,13 +1,21 @@
-import { BookOpen, Check, Pencil, Trash2 } from "lucide-react";
+import { BookOpen, CalendarDays, Check, Pencil, Tag, Trash2 } from "lucide-react";
+import { format, isThisYear, parseISO } from "date-fns";
+import { it } from "date-fns/locale";
 
 import type { Task } from "../../types/task";
-import { priorityLabels } from "../../utils/labels";
+import { categoryLabels, priorityLabels } from "../../utils/labels";
 
-interface TaskItemProps {
+type TaskItemProps = {
   task: Task;
   onToggle: (id: string) => void;
   onEdit: (task: Task) => void;
   onDelete: (id: string) => void;
+};
+
+// Scadenza in italiano: l'anno si vede solo se diverso da quello attuale
+function formatDueDate(dueDate: string) {
+  const date = parseISO(dueDate);
+  return format(date, isThisYear(date) ? "d MMM" : "d MMM yyyy", { locale: it });
 }
 
 function TaskItem({ task, onToggle, onEdit, onDelete }: TaskItemProps) {
@@ -34,7 +42,21 @@ function TaskItem({ task, onToggle, onEdit, onDelete }: TaskItemProps) {
 
       <div className="task-info">
         <h3>{task.title}</h3>
-        <p>{task.description}</p>
+        <p>
+          <span className="task-tag">
+            <Tag aria-hidden="true" />
+            {categoryLabels[task.category]}
+          </span>
+
+          {task.dueDate && (
+            <span className="task-tag" title="Scadenza">
+              <CalendarDays aria-hidden="true" />
+              <time dateTime={task.dueDate}>{formatDueDate(task.dueDate)}</time>
+            </span>
+          )}
+
+          <span className="task-description">{task.description}</span>
+        </p>
       </div>
 
       <span className={`priority ${task.priority}`}>{priorityLabels[task.priority]}</span>

@@ -1,9 +1,9 @@
 import type { TaskFilter } from "../../types/task";
 
-interface TaskFiltersProps {
+type TaskFiltersProps = {
   filter: TaskFilter;
   onChangeFilter: (filter: TaskFilter) => void;
-}
+};
 
 const filters: { value: TaskFilter; label: string }[] = [
   { value: "all", label: "Tutte" },

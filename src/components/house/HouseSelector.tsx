@@ -4,11 +4,11 @@ import { X } from "lucide-react";
 import type { House } from "../../types/task";
 import { houses } from "../../utils/houses";
 
-interface HouseSelectorProps {
+type HouseSelectorProps = {
   currentHouse: House | null;
   onSelectHouse: (house: House) => void;
   onClose: () => void;
-}
+};
 
 function HouseSelector({
   currentHouse,

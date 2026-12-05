@@ -8,7 +8,7 @@ import TaskPagination from "./TaskPagination";
 // Numero massimo di missioni per pagina
 const PAGE_SIZE = 4;
 
-interface TaskListProps {
+type TaskListProps = {
   tasks: Task[];
   filter: TaskFilter;
   page: number;
@@ -18,7 +18,7 @@ interface TaskListProps {
   onToggle: (id: string) => void;
   onEdit: (task: Task) => void;
   onDelete: (id: string) => void;
-}
+};
 
 function TaskList({
   tasks,

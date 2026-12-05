@@ -1,9 +1,9 @@
 import type { House } from "../../types/task";
 import { houses } from "../../utils/houses";
 
-interface WelcomeHeaderProps {
+type WelcomeHeaderProps = {
   house: House | null;
-}
+};
 
 function WelcomeHeader({ house }: WelcomeHeaderProps) {
   return (

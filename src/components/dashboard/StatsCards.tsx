@@ -4,10 +4,10 @@ import {
   Hourglass,
 } from "lucide-react";
 
-interface StatsCardsProps {
+type StatsCardsProps = {
   total: number;
   completed: number;
-}
+};
 
 function StatsCards({ total, completed }: StatsCardsProps) {
   return (

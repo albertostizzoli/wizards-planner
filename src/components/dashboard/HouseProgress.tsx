@@ -5,10 +5,10 @@ import { houses } from "../../utils/houses";
 const points = 420;
 const goal = 600;
 
-interface HouseProgressProps {
+type HouseProgressProps = {
   house: House;
   onChangeHouse: () => void;
-}
+};
 
 function HouseProgress({ house, onChangeHouse }: HouseProgressProps) {
   const { name, crest } = houses[house];

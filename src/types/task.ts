@@ -24,8 +24,8 @@ export type House =
 | "Hufflepuff"
 | "Ravenclaw"
 
-// Interfaccia task
-export interface Task {
+// Tipo task
+export type Task = {
    id: string;
    title: string;
    description: string;
@@ -34,7 +34,7 @@ export interface Task {
    completed: boolean;
    createdAt: string;
    dueDate?: string;
-}
+};
 
 // Filtro della lista task
 export type TaskFilter = "all" | "active" | "completed"

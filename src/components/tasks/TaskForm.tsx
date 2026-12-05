@@ -4,11 +4,11 @@ import type { FormEvent } from "react";
 import type { Task, TaskCategory, Priority } from "../../types/task";
 import { categoryLabels, priorityLabels } from "../../utils/labels";
 
-interface TaskFormProps {
+type TaskFormProps = {
   initialTask?: Task; // presente solo in modifica
   onSaveTask: (task: Task) => void;
   onCancel: () => void;
-}
+};
 
 function TaskForm({ initialTask, onSaveTask, onCancel }: TaskFormProps) {
   const [title, setTitle] = useState(initialTask?.title ?? "");
