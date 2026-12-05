@@ -13,7 +13,14 @@
   position: fixed;
   inset: 0;
   z-index: -2;
-  background: url("/images/background/castle-night.webp") right top / cover;
+  /* castello, luna, stelle, pavimento in legno e cielo */
+  background:
+    url("/images/magic/castle.webp") right 40px top 20px / clamp(520px, 56vw, 980px) no-repeat,
+    radial-gradient(circle at 84% 13%, #fdf8e4 0 52px, rgba(220, 225, 255, 0.45) 56px, transparent 130px),
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent) 0 0 / 170px 130px,
+    radial-gradient(1px 1px at 90px 80px, #cdd6ff, transparent) 0 0 / 230px 190px,
+    linear-gradient(transparent 88%, #2a160b 88.2%, #170b06),
+    linear-gradient(#0b0d26, #272258 45%, #120d22);
 }
 
 .main-content {
@@ -32,7 +39,7 @@
 .parchment {
   color: var(--color-ink);
   /* i bordi strappati mantengono lo spessore a ogni dimensione */
-  border-image: url("/images/cutout/parchment.webp") 80 fill / 34px stretch;
+  border-image: url("/images/magic/parchment.webp") 40 64 50 64 fill / 24px 36px 30px stretch;
   filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55));
 }
 
@@ -69,11 +76,11 @@
   .candle { animation: none; }
 }
 
-.lantern {
+.snitch {
   position: fixed;
-  right: 12px;
-  bottom: 8px;
-  width: 70px;
+  right: 8px;
+  bottom: 6px;
+  width: 190px;
   filter: drop-shadow(0 0 20px rgba(255, 190, 70, 0.8));
 }
 
@@ -107,7 +114,7 @@
 }
 
 .sidebar-brand img {
-  width: 105px;
+  width: 112px;
 }
 
 .sidebar-brand h1 {
@@ -156,7 +163,7 @@
 
 .sidebar-potion {
   width: 100%;
-  max-width: 190px;
+  max-width: 200px;
   margin: auto auto 0;
   padding-top: 12px;
   flex-shrink: 0;
@@ -166,25 +173,31 @@
 
 .welcome-header {
   max-width: 660px;
-  aspect-ratio: 1354 / 336;
+  aspect-ratio: 732 / 216;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 9%;
+  padding-bottom: 20px;
   text-align: center;
   color: var(--color-ink);
-  background: url("/images/cutout/scroll-banner.webp") center / 100% 100% no-repeat;
+  background: url("/images/magic/scroll-banner.webp") center / 100% 100% no-repeat;
   filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.5));
 }
 
+/* il testo resta nella zona piana, a sinistra del sigillo */
+.welcome-header h1,
+.welcome-header p {
+  width: 64%;
+}
+
 .welcome-header h1 {
-  font: 700 clamp(22px, 2.7vw, 40px)/1.1 var(--font-title);
+  font: 700 clamp(19px, 2vw, 31px)/1.1 var(--font-title);
 }
 
 .welcome-header p {
   margin-top: 4px;
-  font-size: clamp(14px, 1.3vw, 19px);
+  font-size: clamp(13px, 1.1vw, 17px);
   font-style: italic;
 }
 
@@ -234,14 +247,14 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-bottom: 70px; /* spazio per la lanterna */
+  padding-bottom: 100px; /* spazio per il boccino */
 }
 
 /* LISTA TASK */
 
 .tasks-placeholder {
   min-height: 520px;
-  padding: 36px 42px 44px;
+  padding: 40px 64px 50px;
 }
 
 .tasks-header {
@@ -420,11 +433,28 @@
   font-style: italic;
 }
 
-.tasks-empty img {
+.wand {
+  position: relative;
+  display: inline-block;
+}
+
+.wand img {
+  display: block;
   width: 260px;
   max-width: 100%;
-  /* il bianco della foto sparisce sulla pergamena */
-  mix-blend-mode: multiply;
+  filter: drop-shadow(0 6px 4px rgba(60, 30, 10, 0.4));
+}
+
+/* scintilla sulla punta della bacchetta */
+.wand::after {
+  content: "✦";
+  position: absolute;
+  top: -22px;
+  right: -16px;
+  font-size: 38px;
+  font-style: normal;
+  color: #fff6c9;
+  text-shadow: 0 0 8px #ffc53d, 0 0 22px #ff9d00;
 }
 
 /* FORM */
@@ -434,7 +464,7 @@
   flex-direction: column;
   gap: 10px;
   min-height: 520px;
-  padding: 40px 48px 48px;
+  padding: 44px 68px 52px;
 }
 
 .task-form h2 {
@@ -475,7 +505,7 @@
 /* HOUSE PROGRESS E CITAZIONE */
 
 .house-progress {
-  padding: 28px 18px;
+  padding: 30px 30px 34px;
   text-align: center;
 }
 
@@ -562,7 +592,7 @@
   .brand-wand,
   .nav-item span,
   .sidebar-potion,
-  .lantern {
+  .snitch {
     display: none;
   }
 
@@ -576,9 +606,20 @@
   }
 
   .welcome-header {
-    aspect-ratio: auto;
-    min-height: 100px;
-    padding: 12px 11%;
+    padding-bottom: 6px;
+  }
+
+  .welcome-header h1 {
+    font-size: 4.2vw;
+  }
+
+  .welcome-header p {
+    display: none;
+  }
+
+  .parchment,
+  .stat-card.parchment {
+    border-image-width: 10px 14px 13px;
   }
 
   .stats-container {
@@ -597,7 +638,7 @@
 
   .tasks-placeholder,
   .task-form {
-    padding: 24px 20px 28px;
+    padding: 26px 24px 32px;
   }
 
   .tasks-header h2 {
@@ -633,5 +674,5 @@
 /* Pannelli piccoli: bordo della pergamena più sottile */
 .stat-card.parchment,
 .house-quote.parchment {
-  border-image-width: 16px;
+  border-image-width: 12px 18px 15px;
 }

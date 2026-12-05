@@ -45,7 +45,9 @@ function TaskList({
 
       {visibleTasks.length === 0 ? (
         <div className="tasks-empty">
-          <img src="/images/decor/wand.webp" alt="" />
+          <span className="wand">
+            <img src="/images/magic/wand.webp" alt="" />
+          </span>
           <p>Your missions will appear here...</p>
         </div>
       ) : (

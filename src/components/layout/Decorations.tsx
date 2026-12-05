@@ -1,4 +1,4 @@
-// Candele fluttuanti e lanterna: elementi solo decorativi
+// Candele fluttuanti e boccino: elementi solo decorativi
 const candles = [1, 2, 3, 4, 5, 6, 7];
 
 function Decorations() {
@@ -8,12 +8,12 @@ function Decorations() {
         <img
           key={n}
           className={`candle candle-${n}`}
-          src="/images/cutout/candle.webp"
+          src="/images/magic/candle.webp"
           alt=""
         />
       ))}
 
-      <img className="lantern" src="/images/cutout/golden-ball.webp" alt="" />
+      <img className="snitch" src="/images/magic/snitch.webp" alt="" />
     </div>
   );
 }

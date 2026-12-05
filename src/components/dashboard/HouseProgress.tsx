@@ -23,7 +23,7 @@ function HouseProgress() {
               strokeDasharray={`${points} ${goal}`}
             />
           </svg>
-          <img src="/images/cutout/gryffindor.webp" alt="Gryffindor crest" />
+          <img src="/images/magic/gryffindor.webp" alt="Gryffindor crest" />
         </div>
 
         <h3>{points} / {goal}</h3>
