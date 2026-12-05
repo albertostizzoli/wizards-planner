@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import type { Task, TaskFilter } from "./types/task";
+import type { House, Task, TaskFilter } from "./types/task";
 
 import "./App.css";
 
@@ -10,8 +10,10 @@ import StatsCards from "./components/dashboard/StatsCards";
 import HouseProgress from "./components/dashboard/HouseProgress";
 import TaskList from "./components/tasks/TaskList";
 import TaskForm from "./components/tasks/TaskForm";
+import HouseSelector from "./components/house/HouseSelector";
 
 import { initialTasks } from "./utils/initialTasks";
+import { loadHouse, saveHouse } from "./utils/houses";
 
 function App() {
   // Stato delle attività
@@ -29,7 +31,19 @@ function App() {
   // Pagina della lista (qui, così resta anche dopo aver chiuso il modulo)
   const [page, setPage] = useState(1);
 
+  // Casa di Hogwarts dell'utente
+  const [house, setHouse] = useState<House | null>(loadHouse);
+
+  // Scelta della Casa: si apre da sola finché non ne è stata scelta una
+  const [showHouseSelector, setShowHouseSelector] = useState(house === null);
+
   const completedCount = tasks.filter((task) => task.completed).length;
+
+  function handleSelectHouse(newHouse: House) {
+    setHouse(newHouse);
+    saveHouse(newHouse);
+    setShowHouseSelector(false);
+  }
 
   // Chiusura del modulo
   function closeForm() {
@@ -79,11 +93,11 @@ function App() {
   }
 
   return (
-    <MainLayout>
+    <MainLayout onShowHouses={() => setShowHouseSelector(true)}>
       <div className="dashboard-content">
         <div className="dashboard-top">
           <div className="dashboard-intro">
-            <WelcomeHeader />
+            <WelcomeHeader house={house} />
 
             <StatsCards total={tasks.length} completed={completedCount} />
           </div>
@@ -118,10 +132,23 @@ function App() {
           </div>
 
           <aside className="dashboard-sidebar">
-            <HouseProgress />
+            {house && (
+              <HouseProgress
+                house={house}
+                onChangeHouse={() => setShowHouseSelector(true)}
+              />
+            )}
           </aside>
         </div>
       </div>
+
+      {showHouseSelector && (
+        <HouseSelector
+          currentHouse={house}
+          onSelectHouse={handleSelectHouse}
+          onClose={() => setShowHouseSelector(false)}
+        />
+      )}
     </MainLayout>
   );
 }

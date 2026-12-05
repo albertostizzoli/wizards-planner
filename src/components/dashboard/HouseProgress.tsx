@@ -1,8 +1,18 @@
+import type { House } from "../../types/task";
+import { houses } from "../../utils/houses";
+
 // Valori fissi: i punti veri arriveranno con il Livello 2
 const points = 420;
 const goal = 600;
 
-function HouseProgress() {
+interface HouseProgressProps {
+  house: House;
+  onChangeHouse: () => void;
+}
+
+function HouseProgress({ house, onChangeHouse }: HouseProgressProps) {
+  const { name, crest } = houses[house];
+
   return (
     <>
       <section className="house-progress parchment">
@@ -23,12 +33,14 @@ function HouseProgress() {
               strokeDasharray={`${points} ${goal}`}
             />
           </svg>
-          <img src="/images/magic/gryffindor.webp" alt="Stemma di Grifondoro" />
+          <img src={crest} alt={`Stemma di ${name}`} />
         </div>
 
         <h3>{points} / {goal}</h3>
 
-        <p>Grifondoro</p>
+        <button type="button" className="house-change" onClick={onChangeHouse}>
+          {name} · Cambia
+        </button>
 
       </section>
 

@@ -6,7 +6,11 @@ import {
   Settings,
 } from "lucide-react";
 
-function Sidebar() {
+interface SidebarProps {
+  onShowHouses: () => void;
+}
+
+function Sidebar({ onShowHouses }: SidebarProps) {
   return (
     <aside className="sidebar">
 
@@ -28,10 +32,10 @@ function Sidebar() {
           <span>Le mie missioni</span>
         </a>
 
-        <a href="#" className="nav-item">
+        <button type="button" className="nav-item" onClick={onShowHouses}>
           <Shield />
           <span>La mia Casa</span>
-        </a>
+        </button>
 
         <a href="#" className="nav-item">
           <ChartNoAxesColumn />
